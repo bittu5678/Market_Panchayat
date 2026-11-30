@@ -1,0 +1,153 @@
+import React from "react";
+import { STORE_CONFIG } from "../config/storeConfig";
+import { Sparkles, CheckCircle2, ShoppingBag, ShieldCheck, Zap } from "lucide-react";
+
+interface ComboOfferSectionProps {
+  onBuyCombo: () => void;
+}
+
+export const ComboOfferSection: React.FC<ComboOfferSectionProps> = ({ onBuyCombo }) => {
+  const combo = STORE_CONFIG.comboOffer;
+
+  return (
+    <section id="combo" className="py-16 sm:py-24 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 relative overflow-hidden border-t border-b border-slate-800">
+      
+      {/* Decorative Gold Glow in Background */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        {/* Main Combo Offer Container */}
+        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900/90 to-amber-950/30 border-2 border-amber-500/40 p-8 sm:p-10 lg:p-14 shadow-2xl shadow-amber-500/10 relative">
+          
+          {/* Top Ribbons */}
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 shadow-md shadow-amber-500/30 uppercase tracking-wide">
+              <Sparkles className="w-4 h-4" />
+              {combo.badge}
+            </span>
+
+            <span className="text-xs sm:text-sm text-slate-400 font-medium flex items-center gap-2">
+              <Zap className="w-4 h-4 text-amber-400" />
+              <span>ऑफर समाप्त होने से पहले प्राप्त करें</span>
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            
+            {/* Left Column: Details, Features & Price */}
+            <div className="lg:col-span-7 space-y-6">
+              
+              <div>
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+                  {combo.title}
+                </h2>
+                <p className="mt-2 text-xl sm:text-2xl font-bold text-amber-400">
+                  {combo.hindiTitle}
+                </p>
+                <p className="mt-1 text-sm sm:text-base text-slate-300">
+                  {combo.subtitle}
+                </p>
+              </div>
+
+              <p className="text-base text-slate-300 leading-relaxed">
+                {combo.description}
+              </p>
+
+              {/* Feature Checklist */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                {combo.features.map((feature, idx) => (
+                  <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <span>{feature}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Price Calculation Box */}
+              <div className="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-4">
+                  <div>
+                    <span className="text-xs text-slate-400 block">कॉम्बो स्पेशल ऑफर प्राइस</span>
+                    <div className="flex items-baseline gap-3">
+                      <span className="text-4xl sm:text-5xl font-black text-white tabular-nums">
+                        ₹{combo.price}
+                      </span>
+                      <span className="text-xl text-slate-500 line-through tabular-nums">
+                        ₹{combo.originalPrice}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="text-right">
+                    <span className="text-xs font-semibold text-emerald-400 block">कुल बचत</span>
+                    <span className="text-2xl font-extrabold text-emerald-400 tabular-nums">
+                      ₹{combo.originalPrice - combo.price} OFF
+                    </span>
+                  </div>
+                </div>
+
+                <div className="pt-2 text-xs text-slate-400 flex items-center gap-2 border-t border-slate-800">
+                  <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>3 ईबुक्स (₹199 x 3 = ₹597) की जगह कॉम्बो में केवल <strong>₹399</strong> में तीनों पाएं!</span>
+                </div>
+              </div>
+
+              {/* Buy Combo CTA */}
+              <div className="pt-2">
+                <button
+                  onClick={onBuyCombo}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-base font-extrabold text-slate-950 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 hover:from-amber-300 hover:to-amber-400 rounded-xl shadow-xl shadow-amber-500/25 hover:shadow-amber-500/40 hover:-translate-y-0.5 transition-all cursor-pointer"
+                >
+                  <ShoppingBag className="w-5 h-5" />
+                  <span>Get All 3 Books Combo (₹399 Only)</span>
+                </button>
+              </div>
+
+            </div>
+
+            {/* Right Column: Visual Showcase of All 3 Books stacked nicely */}
+            <div className="lg:col-span-5 flex justify-center items-center">
+              <div className="relative w-full max-w-md flex items-center justify-center py-6">
+                
+                {/* Book 1 (Left Tilt) */}
+                <div className="w-36 sm:w-44 transform -rotate-12 translate-x-4 hover:translate-y--2 transition-transform duration-300 z-10">
+                  <img
+                    src={STORE_CONFIG.books[0].coverImage}
+                    alt={STORE_CONFIG.books[0].title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-auto rounded-xl shadow-2xl border-2 border-slate-800"
+                  />
+                </div>
+
+                {/* Book 2 (Center Hero Focus) */}
+                <div className="w-40 sm:w-48 transform -translate-y-2 hover:-translate-y-4 transition-transform duration-300 z-20">
+                  <img
+                    src={STORE_CONFIG.books[1].coverImage}
+                    alt={STORE_CONFIG.books[1].title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-auto rounded-xl shadow-2xl border-2 border-amber-500/60"
+                  />
+                </div>
+
+                {/* Book 3 (Right Tilt) */}
+                <div className="w-36 sm:w-44 transform rotate-12 -translate-x-4 hover:translate-y--2 transition-transform duration-300 z-10">
+                  <img
+                    src={STORE_CONFIG.books[2].coverImage}
+                    alt={STORE_CONFIG.books[2].title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-auto rounded-xl shadow-2xl border-2 border-slate-800"
+                  />
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  );
+};

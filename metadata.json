@@ -1,0 +1,6 @@
+{
+  "name": "Market Panchayat - Premium Stock Market eBooks",
+  "description": "Premium digital trading eBooks in Hindi by Market Panchayat. Learn candlestick patterns, stock market trading, and beginner-to-profitable trader blueprints.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
