@@ -24,7 +24,7 @@ function normalizePath(pathname: string): string {
 }
 
 export default function App() {
-  const [selectedBookId, setSelectedBookId] = useState<string>(STORE_CONFIG.books[0].id);
+  const [selectedBookId, setSelectedBookId] = useState<string>(STORE_CONFIG.comboOffer.id);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [sampleBookId, setSampleBookId] = useState<string | null>(null);
   const [currentPath, setCurrentPath] = useState<string>(() =>
@@ -104,7 +104,7 @@ export default function App() {
       
       {/* Permanent Top Header */}
       <Navbar
-        onOpenOrder={() => handleOpenOrder(selectedBookId)}
+        onOpenOrder={() => handleOpenOrder(STORE_CONFIG.comboOffer.id)}
         onComboClick={() => navigateHome("combo")}
         onNavigateSection={navigateHome}
       />

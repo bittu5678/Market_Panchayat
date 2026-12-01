@@ -66,30 +66,30 @@ export const ComboOfferSection: React.FC<ComboOfferSectionProps> = ({ onBuyCombo
 
               {/* Price Calculation Box */}
               <div className="p-5 rounded-2xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
-                <div className="flex flex-wrap items-baseline justify-between gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <span className="text-xs text-slate-500 dark:text-slate-400 block">Combo Special Offer Price</span>
+                    <span className="text-xs text-slate-500 dark:text-slate-400 block mb-1">Combo Offer (All 3 Books Together)</span>
                     <div className="flex items-baseline gap-3">
                       <span className="text-4xl sm:text-5xl font-black text-[#0a1930] dark:text-white tabular-nums">
                         ₹{combo.price}
                       </span>
-                      <span className="text-xl text-slate-400 dark:text-slate-500 line-through tabular-nums">
-                        ₹{combo.originalPrice}
+                      <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800/50 px-2.5 py-1 rounded-full">
+                        Complete Set
                       </span>
                     </div>
                   </div>
 
                   <div className="text-right">
-                    <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 block">Total Savings</span>
-                    <span className="text-2xl font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">
-                      ₹{combo.originalPrice - combo.price} OFF
+                    <span className="text-xs font-semibold text-amber-700 dark:text-amber-400 block">Instant Access</span>
+                    <span className="text-sm font-bold text-slate-800 dark:text-slate-200">
+                      All 3 PDF eBooks
                     </span>
                   </div>
                 </div>
 
                 <div className="pt-2 text-xs text-slate-600 dark:text-slate-400 flex items-center gap-2 border-t border-slate-200 dark:border-slate-800">
                   <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                  <span>3 अलग-अलग Books (₹199 × 3 = ₹597) की जगह इस Combo में सिर्फ <strong className="text-[#0a1930] dark:text-white">₹399</strong> में तीनों Books पाएं!</span>
+                  <span>तीनों Books के इस Mega Combo Bundle में सिर्फ <strong className="text-[#0a1930] dark:text-white">₹{combo.price}</strong> में All 3 Books पाएं!</span>
                 </div>
               </div>
 
@@ -100,7 +100,7 @@ export const ComboOfferSection: React.FC<ComboOfferSectionProps> = ({ onBuyCombo
                   className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 sm:gap-3 px-5 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-extrabold text-slate-950 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 hover:from-amber-300 hover:to-amber-400 rounded-xl shadow-xl shadow-amber-500/25 hover:shadow-amber-500/40 hover:-translate-y-0.5 transition-all cursor-pointer"
                 >
                   <ShoppingBag className="w-5 h-5 shrink-0" />
-                  <span>Get All 3 Books Combo (₹399 Only)</span>
+                  <span>Get All 3 Books Combo (₹{combo.price})</span>
                 </button>
               </div>
 

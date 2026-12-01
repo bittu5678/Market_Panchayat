@@ -101,7 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             ))}
           </nav>
 
-          {/* Right: Theme Switcher + Combo Offer + Buy Now (₹199) Buttons */}
+          {/* Right: Theme Switcher + Combo Offer + Buy Now Buttons */}
           <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
             <button
               type="button"
@@ -137,8 +137,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="inline-flex items-center justify-center gap-1 sm:gap-1.5 min-h-[38px] sm:min-h-[42px] px-2 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-sm font-bold text-white bg-[#0a1930] hover:bg-[#122a4f] dark:bg-amber-400 dark:hover:bg-amber-300 dark:text-slate-950 rounded-lg shadow-md shadow-slate-900/15 dark:shadow-amber-500/20 border border-amber-400/30 transition-all hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-400 fill-amber-400 dark:text-slate-950 dark:fill-slate-950 shrink-0" />
-              <span className="sm:hidden">Buy ₹199</span>
-              <span className="hidden sm:inline">Buy Now (₹199)</span>
+              <span className="sm:hidden">Buy Now</span>
+              <span className="hidden sm:inline">Buy Now</span>
             </button>
           </div>
 

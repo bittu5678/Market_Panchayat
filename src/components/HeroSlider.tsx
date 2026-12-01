@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { STORE_CONFIG } from "../config/storeConfig";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 
 interface HeroSliderProps {
   onSelectBook?: (bookId: string) => void;
@@ -250,13 +250,17 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ onSelectBook, onOpenOrde
         </div>
       </div>
 
-      {/* Minimal Price Strip Directly Beneath the Slider: ONLY ₹199 */}
+      {/* Action Strip Directly Beneath the Slider */}
       <div className="w-full py-3 sm:py-4 bg-white dark:bg-[#060f21] border-b border-slate-200 dark:border-slate-800/80 flex items-center justify-center transition-colors duration-300">
         <button
-          onClick={handleBannerClick}
-          className="px-6 py-1 text-3xl sm:text-4xl font-extrabold text-[#0a1930] hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300 tracking-tight tabular-nums transition-colors cursor-pointer"
+          onClick={() => {
+            if (onOpenOrder) onOpenOrder(STORE_CONFIG.comboOffer.id);
+            else handleBannerClick();
+          }}
+          className="px-6 py-1 text-sm sm:text-base font-extrabold text-[#0a1930] hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300 tracking-wide transition-colors cursor-pointer inline-flex items-center gap-2"
         >
-          ₹199
+          <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
+          <span>Special 3-Books Combo Offer</span>
         </button>
       </div>
     </section>

@@ -83,8 +83,8 @@ export const PaymentSection: React.FC<PaymentSectionProps> = ({
                   <span className="text-xs font-semibold text-amber-700 dark:text-amber-400 truncate">
                     {book.edition}
                   </span>
-                  <span className="text-sm font-bold text-[#0a1930] dark:text-white tabular-nums">
-                    ₹{book.price}
+                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                    PDF eBook
                   </span>
                 </div>
                 <p className="text-sm font-bold text-[#0a1930] dark:text-white truncate">{book.title}</p>
@@ -105,12 +105,12 @@ export const PaymentSection: React.FC<PaymentSectionProps> = ({
                 <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
                   3 Books Combo (Best)
                 </span>
-                <span className="text-sm font-extrabold text-amber-700 dark:text-amber-400 tabular-nums">
-                  ₹{STORE_CONFIG.comboOffer.price}
+                <span className="text-xs font-bold text-amber-700 dark:text-amber-400">
+                  Complete Set
                 </span>
               </div>
               <p className="text-sm font-bold text-[#0a1930] dark:text-white truncate">All 3 Books Combo</p>
-              <p className="text-xs text-slate-600 dark:text-slate-300 truncate">Save ₹2,598</p>
+              <p className="text-xs text-slate-600 dark:text-slate-300 truncate">All 3 eBooks Included</p>
             </button>
           </div>
         </div>
@@ -161,9 +161,9 @@ export const PaymentSection: React.FC<PaymentSectionProps> = ({
                   )}
                 </div>
                 <div className="text-right shrink-0">
-                  <span className="text-xs text-slate-500 dark:text-slate-400 block">Payable Amount</span>
-                  <span className="text-2xl font-black text-amber-700 dark:text-amber-400 tabular-nums">
-                    ₹{currentItem.price}
+                  <span className="text-xs text-slate-500 dark:text-slate-400 block">Delivery Format</span>
+                  <span className="text-sm sm:text-base font-bold text-amber-700 dark:text-amber-400">
+                    Instant WhatsApp PDF
                   </span>
                 </div>
               </div>
@@ -220,7 +220,7 @@ export const PaymentSection: React.FC<PaymentSectionProps> = ({
                   <span className="w-5 h-5 rounded-full bg-amber-100 dark:bg-slate-800 text-amber-800 dark:text-amber-400 font-bold flex items-center justify-center shrink-0 text-xs">
                     1
                   </span>
-                  <span>ऊपर दिए गए QR code को किसी भी UPI app से scan करें या UPI ID copy करके ₹{currentItem.price} pay करें।</span>
+                  <span>ऊपर दिए गए QR code को किसी भी UPI app से scan करें या official UPI ID copy करके payment करें।</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <span className="w-5 h-5 rounded-full bg-amber-100 dark:bg-slate-800 text-amber-800 dark:text-amber-400 font-bold flex items-center justify-center shrink-0 text-xs">

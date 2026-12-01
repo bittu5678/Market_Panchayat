@@ -89,7 +89,7 @@ export const STORE_CONFIG = {
     estimatedDeliveryTime: "10 - 15 Minutes",
   },
 
-  // Book Catalog (3 books @ ₹199 each)
+  // Book Catalog (3 books)
   books: [
     {
       id: "candlestick-mastery",
@@ -100,7 +100,7 @@ export const STORE_CONFIG = {
       badge: "35+ Powerful Patterns",
       coverImage: "/assets/aistudio/image_e87e9e20.png",
       samplePages: ["/assets/aistudio/image_0e917cee.png"],
-      price: 199,
+      price: 299,
       originalPrice: 999,
       shortDescription: "35+ powerful Candlestick Patterns, real Chart Analysis, सही Entry-Exit और Risk Management सीखें एकदम आसान Hindi में।",
       keyHighlights: [
@@ -157,7 +157,7 @@ export const STORE_CONFIG = {
       badge: "शुरुआत ZERO से, मंज़िल FINANCIAL FREEDOM तक",
       coverImage: "/assets/aistudio/image_2cbd8719.png",
       samplePages: ["/assets/aistudio/image_8d21d5bd.png"],
-      price: 199,
+      price: 299,
       originalPrice: 999,
       shortDescription: "Stock Market Basic से Advanced तक आसान Hindi में सीखें। Smart Entry-Exit, Risk Management और सही Mindset से बनें एक disciplined Trader।",
       keyHighlights: [
@@ -214,7 +214,7 @@ export const STORE_CONFIG = {
       badge: "सीखें | समझें | लागू करें | सफल बनें",
       coverImage: "/assets/aistudio/image_53b95440.png",
       samplePages: ["/assets/aistudio/image_78857742.png"],
-      price: 199,
+      price: 299,
       originalPrice: 999,
       shortDescription: "एक सही system, clear mindset और proper discipline के साथ आप भी Trading को step-by-step तरीके से सीखकर apply कर सकते हैं।",
       keyHighlights: [
@@ -270,11 +270,11 @@ export const STORE_CONFIG = {
     title: "All-in-One 3 Books Mega Combo",
     hindiTitle: "तीनों Trading Books का Complete Bundle",
     subtitle: "Candlestick Mastery + Zero to Trader + Trader Blueprint",
-    price: 399,
+    price: 299,
     originalPrice: 2997,
-    discountPercentage: 86,
-    badge: "MOST POPULAR - SAVE ₹2,598",
-    description: "तीनों premium PDF eBooks का complete set पाएं सिर्फ ₹399 में। Basic knowledge, Candlestick Patterns और step-by-step Trading system एक ही Combo में!",
+    discountPercentage: 90,
+    badge: "MOST POPULAR - 3-IN-1 COMBO",
+    description: "तीनों premium PDF eBooks का complete set पाएं सिर्फ ₹299 में। Basic knowledge, Candlestick Patterns और step-by-step Trading system एक ही Combo में!",
     features: [
       "तीनों PDF eBooks का lifetime access",
       "370+ Pages का practical Hindi + English content",
@@ -314,7 +314,7 @@ export const STORE_CONFIG = {
       role: "Part-time Trader",
       city: "Jaipur, Rajasthan",
       rating: 5,
-      comment: "Trader Blueprint में Risk Management और Stop Loss वाला chapter मुझे सबसे ज्यादा पसंद आया। इसने मुझे over-trading से बचाया। ₹199 में इतना practical content मिलना वाकई बहुत अच्छा है।",
+      comment: "Trader Blueprint में Risk Management और Stop Loss वाला chapter मुझे सबसे ज्यादा पसंद आया। इसने मुझे over-trading से बचाया। इस Combo bundle में इतना practical content मिलना वाकई बहुत अच्छा है।",
       date: "1 हफ़्ते पहले",
       purchasedBook: "Trader Blueprint",
     },
@@ -360,7 +360,7 @@ export const STORE_CONFIG = {
     {
       id: "faq-6",
       question: "तीनों Books एक साथ लेने पर कोई Combo Offer है?",
-      answer: "हाँ! अलग-अलग तीनों Books लेने पर ₹597 लगते हैं, लेकिन हमारे 'All-in-One 3 Books Mega Combo' में आपको तीनों PDF eBooks सिर्फ ₹399 में मिल जाती हैं।",
+      answer: "हाँ! हमारे 'All-in-One 3 Books Mega Combo' में आपको तीनों PDF eBooks का complete set Combo Offer के तहत मिल जाता है।",
     },
     {
       id: "faq-7",

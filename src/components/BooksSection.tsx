@@ -25,7 +25,7 @@ export const BooksSection: React.FC<BooksSectionProps> = ({
             Market Panchayat Trading eBooks
           </h2>
           <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            Market Panchayat की Trading Books Beginners के लिए specially तैयार की गई हैं। Real market charts और आसान Hindi में सीखें — हर Book सिर्फ ₹199 में।
+            Market Panchayat की Trading Books Beginners के लिए specially तैयार की गई हैं। Real market charts और आसान Hindi में सीखें — तीनों Books का Complete Set Combo Offer में उपलब्ध है।
           </p>
         </div>
 
@@ -99,21 +99,16 @@ export const BooksSection: React.FC<BooksSectionProps> = ({
                 {/* Price & Action Buttons */}
                 <div className="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800/80">
                   
-                  {/* Price Row */}
-                  <div className="flex items-baseline justify-between">
+                  {/* Book Format & Combo Availability */}
+                  <div className="flex items-center justify-between">
                     <div>
-                      <span className="text-xs text-slate-500 dark:text-slate-400 block mb-0.5">Offer Price</span>
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-3xl font-extrabold text-[#0a1930] dark:text-white tabular-nums">
-                          ₹{book.price}
-                        </span>
-                        <span className="text-sm text-slate-400 dark:text-slate-500 line-through tabular-nums">
-                          ₹{book.originalPrice}
-                        </span>
-                      </div>
+                      <span className="text-xs text-slate-500 dark:text-slate-400 block mb-0.5">Format</span>
+                      <span className="text-sm font-bold text-[#0a1930] dark:text-white">
+                        HD Color PDF
+                      </span>
                     </div>
-                    <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800/50 px-2.5 py-1 rounded-full">
-                      80% OFF
+                    <span className="text-xs font-bold text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/80 border border-amber-200 dark:border-amber-800/50 px-2.5 py-1 rounded-full">
+                      Part of 3-Book Combo
                     </span>
                   </div>
 

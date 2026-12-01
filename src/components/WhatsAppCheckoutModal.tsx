@@ -103,7 +103,7 @@ export const WhatsAppCheckoutModal: React.FC<WhatsAppCheckoutModalProps> = ({
                   }`}
                 >
                   <p className="font-bold truncate">{b.title}</p>
-                  <p className="text-amber-700 dark:text-amber-400 tabular-nums font-semibold">₹{b.price}</p>
+                  <p className="text-slate-500 dark:text-slate-400 font-medium">Digital PDF</p>
                 </button>
               ))}
               <button
@@ -115,7 +115,7 @@ export const WhatsAppCheckoutModal: React.FC<WhatsAppCheckoutModalProps> = ({
                 }`}
               >
                 <p className="font-bold text-amber-700 dark:text-amber-400 truncate">3-in-1 Combo</p>
-                <p className="text-emerald-700 dark:text-emerald-400 font-bold tabular-nums">₹{STORE_CONFIG.comboOffer.price}</p>
+                <p className="text-emerald-700 dark:text-emerald-400 font-bold">All 3 Books</p>
               </button>
             </div>
           </div>
@@ -135,9 +135,9 @@ export const WhatsAppCheckoutModal: React.FC<WhatsAppCheckoutModalProps> = ({
               </div>
             </div>
             <div className="text-right shrink-0">
-              <span className="text-xs text-slate-500 dark:text-slate-400 block">Total Amount</span>
-              <span className="text-2xl sm:text-3xl font-extrabold text-amber-700 dark:text-amber-400 tabular-nums">
-                ₹{currentItem.price}
+              <span className="text-xs text-slate-500 dark:text-slate-400 block">Delivery</span>
+              <span className="text-sm sm:text-base font-bold text-emerald-700 dark:text-emerald-400">
+                Instant WhatsApp
               </span>
             </div>
           </div>
@@ -176,7 +176,7 @@ export const WhatsAppCheckoutModal: React.FC<WhatsAppCheckoutModalProps> = ({
               <div className="text-xs text-slate-700 dark:text-slate-300 space-y-1">
                 <p className="flex items-center gap-1.5">
                   <span className="w-4 h-4 rounded-full bg-amber-100 dark:bg-slate-800 text-amber-800 dark:text-amber-400 flex items-center justify-center font-bold text-[10px] shrink-0">1</span>
-                  <span>QR scan करें या UPI ID पर ₹{currentItem.price} pay करें।</span>
+                  <span>QR scan करें या official UPI ID copy करके payment करें।</span>
                 </p>
                 <p className="flex items-center gap-1.5">
                   <span className="w-4 h-4 rounded-full bg-amber-100 dark:bg-slate-800 text-amber-800 dark:text-amber-400 flex items-center justify-center font-bold text-[10px] shrink-0">2</span>
