@@ -1,257 +1,263 @@
 import React, { useState, useEffect, useRef } from "react";
-import { STORE_CONFIG, Book } from "../config/storeConfig";
-import { ChevronLeft, ChevronRight, ShoppingBag, Eye, ShieldCheck, CheckCircle2, Flame, ArrowRight } from "lucide-react";
+import { STORE_CONFIG } from "../config/storeConfig";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface HeroSliderProps {
-  onBuyBook: (bookId: string) => void;
-  onViewSample: (bookId: string) => void;
-  onExploreCombo: () => void;
+  onSelectBook?: (bookId: string) => void;
+  onOpenOrder?: (bookId: string) => void;
 }
 
-export const HeroSlider: React.FC<HeroSliderProps> = ({
-  onBuyBook,
-  onViewSample,
-  onExploreCombo,
-}) => {
+export const HeroSlider: React.FC<HeroSliderProps> = ({ onSelectBook, onOpenOrder }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
-  const slideCount = STORE_CONFIG.books.length;
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const [isHoverPaused, setIsHoverPaused] = useState(false);
+  const [isInteractionPaused, setIsInteractionPaused] = useState(false);
+  const books = STORE_CONFIG.books;
+  const slideCount = books.length;
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const resumeRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Auto-play timer: 4.5 seconds per slide
+  // Preload all 3 cover images for instant, smooth transitions
   useEffect(() => {
-    if (isHovered) {
+    books.forEach((b) => {
+      const img = new Image();
+      img.src = b.coverImage;
+    });
+  }, [books]);
+
+  // Automatic 4-second infinite loop (pauses on hover or temporary manual interaction)
+  useEffect(() => {
+    if (isHoverPaused || isInteractionPaused) {
       if (timerRef.current) clearInterval(timerRef.current);
       return;
     }
 
     timerRef.current = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slideCount);
-    }, 4500);
+    }, 4000);
 
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isHovered, slideCount]);
+  }, [isHoverPaused, isInteractionPaused, slideCount]);
 
-  const goToPrev = () => {
+  useEffect(() => {
+    return () => {
+      if (resumeRef.current) clearTimeout(resumeRef.current);
+    };
+  }, []);
+
+  const pauseBrieflyAfterInteraction = () => {
+    setIsInteractionPaused(true);
+    if (resumeRef.current) clearTimeout(resumeRef.current);
+    resumeRef.current = setTimeout(() => {
+      setIsInteractionPaused(false);
+    }, 6000);
+  };
+
+  const handlePrev = (e: React.MouseEvent) => {
+    e.stopPropagation();
     setCurrentSlide((prev) => (prev === 0 ? slideCount - 1 : prev - 1));
+    pauseBrieflyAfterInteraction();
   };
 
-  const goToNext = () => {
+  const handleNext = (e: React.MouseEvent) => {
+    e.stopPropagation();
     setCurrentSlide((prev) => (prev + 1) % slideCount);
+    pauseBrieflyAfterInteraction();
   };
 
-  const currentBook: Book = STORE_CONFIG.books[currentSlide];
+  const handleDotClick = (idx: number, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCurrentSlide(idx);
+    pauseBrieflyAfterInteraction();
+  };
+
+  const currentBook = books[currentSlide];
+
+  const handleBannerClick = () => {
+    if (onSelectBook) onSelectBook(currentBook.id);
+    if (onOpenOrder) onOpenOrder(currentBook.id);
+  };
 
   return (
     <section
-      id="top"
-      aria-label="Featured eBooks Slider"
-      className="relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 pt-8 pb-16 lg:pt-14 lg:pb-24 border-b border-slate-800"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      id="home"
+      aria-label="Market Panchayat Featured Book Banner Slider"
+      className="w-full bg-slate-50 dark:bg-[#060f21] select-none overflow-hidden transition-colors duration-300"
+      onMouseEnter={() => setIsHoverPaused(true)}
+      onMouseLeave={() => setIsHoverPaused(false)}
     >
-      {/* Subtle ambient lighting */}
-      <div className="absolute top-0 left-1/4 -translate-x-1/2 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+      {/* Edge-to-Edge Full-Width Promotional Hero Banner */}
+      <div
+        onClick={handleBannerClick}
+        className="relative w-full min-h-[62vh] md:h-[72vh] lg:h-[78vh] md:min-h-[540px] lg:min-h-[640px] max-h-[840px] overflow-hidden cursor-pointer group border-b border-slate-200 dark:border-amber-500/20"
+      >
+        {/* Slides Stack (Smooth Fade Transitions) */}
+        {books.map((book, idx) => {
+          const isActive = currentSlide === idx;
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Top Trust Ribbon */}
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 mb-8 text-xs sm:text-sm text-slate-300">
-          <span className="flex items-center gap-1.5 text-amber-400 font-medium">
-            <Flame className="w-4 h-4 fill-amber-400" />
-            <span>सीमित समय ऑफर: केवल ₹199 प्रति ईबुक</span>
-          </span>
-          <span className="hidden sm:inline text-slate-600">|</span>
-          <span className="flex items-center gap-1.5 text-slate-400">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-            <span>100% शुद्ध हिंदी में सम्पूर्ण गाइड</span>
-          </span>
-          <span className="hidden sm:inline text-slate-600">|</span>
-          <span className="flex items-center gap-1.5 text-slate-400">
-            <ShieldCheck className="w-4 h-4 text-sky-400" />
-            <span>WhatsApp पर त्वरित डिलीवरी</span>
-          </span>
-        </div>
+          return (
+            <div
+              key={book.id}
+              aria-hidden={!isActive}
+              className={`w-full h-full transition-all duration-700 ease-in-out ${
+                isActive
+                  ? "relative opacity-100 scale-100 z-10 pointer-events-auto"
+                  : "absolute inset-0 opacity-0 scale-[1.01] z-0 pointer-events-none"
+              }`}
+            >
+              {/* Layer 1: Edge-to-Edge Ambient Artwork Backdrop */}
+              <img
+                src={book.coverImage}
+                alt=""
+                aria-hidden="true"
+                referrerPolicy="no-referrer"
+                className="absolute inset-0 w-full h-full object-cover opacity-10 dark:opacity-20 blur-2xl scale-110 pointer-events-none"
+              />
 
-        {/* Main Slider Carousel Card */}
-        <div className="relative rounded-2xl bg-slate-900/80 border border-slate-800 shadow-2xl backdrop-blur-sm p-6 sm:p-8 lg:p-12">
-          
-          {/* Slide Content Split Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
-            {/* Left Column: Book Details & CTAs */}
-            <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
-              
-              {/* Badge & Edition */}
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/10 text-amber-400 border border-amber-400/20">
-                  {currentBook.edition}
-                </span>
-                <span className="inline-flex items-center text-xs font-medium text-slate-400">
-                  {currentBook.badge}
-                </span>
-              </div>
+              {/* Layer 2: Adaptive Light Ivory / Dark Deep Navy Promotional Gradient Scrim */}
+              <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-slate-50/90 to-amber-50/85 dark:from-[#040b18]/95 dark:via-[#0a1d3d]/85 dark:to-[#040b18]/95 transition-colors duration-300" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-100/80 via-transparent to-white/60 dark:from-[#040b18] dark:via-transparent dark:to-[#040b18]/60" />
 
-              {/* Title & Hindi Title */}
-              <div>
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                  {currentBook.title}
-                </h1>
-                <p className="mt-2 text-xl sm:text-2xl font-semibold text-amber-400">
-                  {currentBook.hindiTitle}
-                </p>
-                <p className="mt-1 text-sm sm:text-base text-slate-300 font-medium">
-                  {currentBook.subtitle}
-                </p>
-              </div>
+              {/* Layer 3: Subtle Gold Decorative Candlestick Grid Lines Across Full Width */}
+              <svg
+                className="absolute inset-0 w-full h-full opacity-[0.12] dark:opacity-[0.07] pointer-events-none"
+                preserveAspectRatio="none"
+                viewBox="0 0 1440 700"
+                fill="none"
+              >
+                <defs>
+                  <pattern id={`grid-${book.id}`} width="80" height="80" patternUnits="userSpaceOnUse">
+                    <path d="M 80 0 L 0 0 0 80" stroke="#D97706" strokeWidth="0.75" />
+                  </pattern>
+                </defs>
+                <rect width="1440" height="700" fill={`url(#grid-${book.id})`} />
+                <path
+                  d="M0 540 L180 480 L340 510 L520 390 L700 430 L920 260 L1140 310 L1440 120"
+                  stroke="#F59E0B"
+                  strokeWidth="2.5"
+                />
+              </svg>
 
-              {/* Short Description */}
-              <p className="text-base text-slate-300 leading-relaxed">
-                {currentBook.shortDescription}
-              </p>
+              {/* Soft Gold Spotlight Glow Behind Right Cover */}
+              <div className="hidden md:block absolute top-1/2 right-[15%] -translate-y-1/2 w-[520px] h-[520px] bg-amber-400/15 dark:bg-amber-400/12 rounded-full blur-3xl pointer-events-none" />
 
-              {/* Key Bullet Highlights */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                {currentBook.keyHighlights.map((highlight, idx) => (
-                  <div key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-slate-300">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>{highlight}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Price & Purchase Actions */}
-              <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
+              {/* Layer 4: Responsive Foreground Composition (Vertical on Mobile, Two-Column on Tablet/Desktop) */}
+              <div className="relative z-10 w-full max-w-7xl mx-auto h-full px-12 sm:px-14 lg:px-16 pt-5 pb-12 md:py-5 md:pb-8 flex flex-col md:flex-row items-center justify-center md:justify-between gap-4 md:gap-6 lg:gap-10">
                 
-                {/* Price Tag */}
-                <div className="flex items-baseline gap-3">
-                  <div className="text-3xl sm:text-4xl font-extrabold text-white tabular-nums">
-                    ₹{currentBook.price}
-                  </div>
-                  <div className="text-lg text-slate-500 line-through tabular-nums">
-                    ₹{currentBook.originalPrice}
-                  </div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 border border-emerald-800/50 px-2 py-0.5 rounded">
-                    80% छूट
-                  </span>
+                {/* Mobile Compact Header Title (Stacked neatly above cover on mobile < md) */}
+                <div className="md:hidden text-center space-y-1 max-w-xs mx-auto shrink-0">
+                  <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-amber-700 dark:text-amber-400/90">
+                    {book.edition}
+                  </p>
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#0a1930] dark:text-white tracking-tight leading-tight">
+                    {book.title}
+                  </h2>
+                  <p className="text-sm font-bold text-amber-700 dark:text-amber-400">
+                    {book.hindiTitle}
+                  </p>
                 </div>
 
-                {/* Primary & Secondary Buttons */}
-                <div className="flex flex-wrap items-center gap-3">
-                  <button
-                    onClick={() => onBuyBook(currentBook.id)}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold text-slate-950 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 hover:from-amber-300 hover:to-amber-400 rounded-xl shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 hover:-translate-y-0.5 transition-all cursor-pointer"
+                {/* Desktop & Tablet Left Column: Balanced Title Column */}
+                <div className="hidden md:flex flex-col justify-center items-start md:w-[44%] lg:w-[42%] shrink-0 space-y-3 lg:space-y-4">
+                  <div className="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] uppercase text-amber-700 dark:text-amber-400/90">
+                    <span className="w-8 h-px bg-amber-600 dark:bg-amber-400" />
+                    <span>Volume 0{idx + 1} · {book.edition}</span>
+                  </div>
+
+                  <h1
+                    className="text-3xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-[#0a1930] dark:text-white leading-[1.08]"
+                    style={{ textWrap: "balance" }}
                   >
-                    <ShoppingBag className="w-4 h-4" />
-                    <span>Buy Now (₹{currentBook.price})</span>
-                  </button>
+                    {book.title}
+                  </h1>
 
-                  <button
-                    onClick={() => onViewSample(currentBook.id)}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 hover:text-white border border-slate-700 rounded-xl transition-all cursor-pointer"
-                  >
-                    <Eye className="w-4 h-4 text-amber-400" />
-                    <span>View Sample</span>
-                  </button>
-                </div>
-              </div>
+                  <p className="text-xl lg:text-3xl font-bold text-amber-700 dark:text-amber-400 tracking-wide">
+                    {book.hindiTitle}
+                  </p>
 
-              {/* Delivery Note */}
-              <p className="text-xs text-slate-400 pt-1">
-                ⚡ पेमेंट के बाद WhatsApp पर 10-15 मिनट में सुरक्षित PDF फाइल प्राप्त करें।
-              </p>
-            </div>
-
-            {/* Right Column: Exact Real Book Cover Image */}
-            <div className="lg:col-span-5 flex justify-center items-center">
-              <div className="relative group max-w-xs sm:max-w-sm w-full">
-                
-                {/* Glow ring */}
-                <div className="absolute -inset-1 bg-gradient-to-r from-amber-500 to-blue-600 rounded-2xl blur-lg opacity-30 group-hover:opacity-50 transition duration-500" />
-                
-                {/* Image Container */}
-                <div className="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 shadow-2xl p-2">
-                  <img
-                    src={currentBook.coverImage}
-                    alt={`${currentBook.title} Book Cover`}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-auto max-h-[460px] object-contain rounded-xl shadow-md transition-transform duration-500 group-hover:scale-[1.02]"
-                  />
-                  
-                  {/* Subtle Badge Overlay */}
-                  <div className="absolute bottom-4 left-4 right-4 bg-slate-950/90 backdrop-blur-md border border-slate-800 rounded-lg p-2.5 text-center">
-                    <span className="text-xs font-medium text-amber-400">
-                      {currentBook.stats.pages} · {currentBook.stats.language} · PDF Format
+                  {/* Minimalist Gold Candlestick Artwork Accent */}
+                  <div className="pt-1 flex items-center gap-3">
+                    <div className="flex items-end gap-1.5 h-7 opacity-90 dark:opacity-80 shrink-0">
+                      <span className="w-1.5 h-3.5 bg-rose-500/80 rounded-xs" />
+                      <span className="w-1.5 h-5 bg-emerald-500/85 dark:bg-emerald-400/80 rounded-xs" />
+                      <span className="w-1.5 h-4 bg-emerald-500/85 dark:bg-emerald-400/80 rounded-xs" />
+                      <span className="w-1.5 h-7 bg-amber-500 dark:bg-amber-400 rounded-xs" />
+                    </div>
+                    <span className="text-xs font-medium text-slate-600 dark:text-slate-300 tracking-wider uppercase">
+                      {book.subtitle}
                     </span>
                   </div>
                 </div>
+
+                {/* Right Side (Tablet/Desktop) / Center (Mobile): Large Uncropped Book Cover */}
+                <div className="relative z-20 w-full md:w-[54%] lg:w-[56%] flex-1 md:h-full flex items-center justify-center min-h-0">
+                  <div className="relative w-[84%] max-w-[310px] sm:max-w-[350px] md:w-[300px] lg:w-[400px] xl:w-[430px] md:max-w-none flex items-center justify-center">
+                    {/* Ambient glow framing the large cover */}
+                    <div className="absolute -inset-4 bg-gradient-to-b from-amber-400/20 to-blue-500/10 rounded-3xl blur-2xl group-hover:from-amber-400/30 transition-all duration-500 pointer-events-none" />
+
+                    {/* Actual Original Book Cover Image: untouched colors, uncropped */}
+                    <img
+                      src={book.coverImage}
+                      alt={`${book.title} - ${book.hindiTitle}`}
+                      referrerPolicy="no-referrer"
+                      className="relative w-full h-auto max-h-[54vh] md:max-h-[62vh] lg:max-h-[66vh] object-contain rounded-xl shadow-[0_20px_50px_rgba(10,25,48,0.22)] dark:shadow-[0_24px_70px_rgba(0,0,0,0.95)] transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                  </div>
+                </div>
+
               </div>
             </div>
+          );
+        })}
 
-          </div>
+        {/* Touch-Friendly Previous Arrow */}
+        <button
+          onClick={handlePrev}
+          aria-label="Previous Book Slide"
+          className="absolute left-1.5 sm:left-4 lg:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white dark:bg-slate-950/75 dark:hover:bg-slate-900 border border-slate-300 dark:border-amber-400/40 hover:border-amber-500 dark:hover:border-amber-400 text-[#0a1930] dark:text-amber-300 dark:hover:text-white flex items-center justify-center backdrop-blur-md shadow-lg transition-all hover:scale-105 active:scale-95 cursor-pointer"
+        >
+          <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+        </button>
 
-          {/* Previous / Next Arrow Controls */}
-          <button
-            onClick={goToPrev}
-            aria-label="Previous Slide"
-            className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-slate-950/80 hover:bg-slate-900 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center backdrop-blur-md shadow-lg transition-all hover:scale-105 active:scale-95 z-20 cursor-pointer"
-          >
-            <ChevronLeft className="w-6 h-6" />
-          </button>
+        {/* Touch-Friendly Next Arrow */}
+        <button
+          onClick={handleNext}
+          aria-label="Next Book Slide"
+          className="absolute right-1.5 sm:right-4 lg:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white dark:bg-slate-950/75 dark:hover:bg-slate-900 border border-slate-300 dark:border-amber-400/40 hover:border-amber-500 dark:hover:border-amber-400 text-[#0a1930] dark:text-amber-300 dark:hover:text-white flex items-center justify-center backdrop-blur-md shadow-lg transition-all hover:scale-105 active:scale-95 cursor-pointer"
+        >
+          <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+        </button>
 
-          <button
-            onClick={goToNext}
-            aria-label="Next Slide"
-            className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-slate-950/80 hover:bg-slate-900 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center backdrop-blur-md shadow-lg transition-all hover:scale-105 active:scale-95 z-20 cursor-pointer"
-          >
-            <ChevronRight className="w-6 h-6" />
-          </button>
-
-          {/* 3 Navigation Indicator Dots */}
-          <div className="flex items-center justify-center gap-3 pt-8">
-            {STORE_CONFIG.books.map((book, idx) => (
-              <button
-                key={book.id}
-                onClick={() => setCurrentSlide(idx)}
-                aria-label={`Go to slide ${idx + 1}: ${book.title}`}
-                className={`transition-all duration-300 rounded-full cursor-pointer ${
+        {/* Accessible Slider Indicator Dots */}
+        <div className="absolute bottom-2.5 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5">
+          {books.map((book, idx) => (
+            <button
+              key={book.id}
+              onClick={(e) => handleDotClick(idx, e)}
+              aria-label={`View ${book.title}`}
+              className="p-1.5 cursor-pointer flex items-center justify-center"
+            >
+              <span
+                className={`block transition-all duration-300 rounded-full ${
                   currentSlide === idx
-                    ? "w-8 h-2.5 bg-gradient-to-r from-amber-400 to-amber-500 shadow-md shadow-amber-500/40"
-                    : "w-2.5 h-2.5 bg-slate-700 hover:bg-slate-500"
+                    ? "w-7 sm:w-9 h-1.5 bg-amber-500 dark:bg-amber-400 shadow-sm shadow-amber-400/60"
+                    : "w-2 h-1.5 bg-[#0a1930]/25 hover:bg-[#0a1930]/50 dark:bg-white/35 dark:hover:bg-white/65"
                 }`}
               />
-            ))}
-          </div>
-
+            </button>
+          ))}
         </div>
+      </div>
 
-        {/* Combo Promo Strip under Slider */}
-        <div className="mt-8 p-4 rounded-xl bg-gradient-to-r from-amber-950/40 via-slate-900/60 to-blue-950/40 border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
-              <Flame className="w-5 h-5 fill-amber-400" />
-            </div>
-            <div>
-              <p className="text-sm font-bold text-white">
-                तीनों ईबुक्स एक साथ चाहिए? <span className="text-amber-400">सुपर सेवर 3-इन-1 कॉम्बो ऑफर!</span>
-              </p>
-              <p className="text-xs text-slate-400">
-                ₹2,997 की जगह मात्र <span className="font-bold text-emerald-400">₹399</span> में तीनों किताबें प्राप्त करें।
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={onExploreCombo}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-amber-400 hover:text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
-          >
-            <span>View 3-Book Combo</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
-
+      {/* Minimal Price Strip Directly Beneath the Slider: ONLY ₹199 */}
+      <div className="w-full py-3 sm:py-4 bg-white dark:bg-[#060f21] border-b border-slate-200 dark:border-slate-800/80 flex items-center justify-center transition-colors duration-300">
+        <button
+          onClick={handleBannerClick}
+          className="px-6 py-1 text-3xl sm:text-4xl font-extrabold text-[#0a1930] hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300 tracking-tight tabular-nums transition-colors cursor-pointer"
+        >
+          ₹199
+        </button>
       </div>
     </section>
   );

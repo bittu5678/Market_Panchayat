@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { STORE_CONFIG } from "./config/storeConfig";
-import { MinimalHeroSlider } from "./components/MinimalHeroSlider";
 import { Navbar } from "./components/Navbar";
+import { HeroSlider } from "./components/HeroSlider";
 import { BooksSection } from "./components/BooksSection";
 import { ComboOfferSection } from "./components/ComboOfferSection";
 import { PaymentSection } from "./components/PaymentSection";
@@ -13,20 +13,69 @@ import { ContactSection } from "./components/ContactSection";
 import { Footer } from "./components/Footer";
 import { WhatsAppCheckoutModal } from "./components/WhatsAppCheckoutModal";
 import { BookSampleModal } from "./components/BookSampleModal";
-import { PolicyModal } from "./components/PolicyModal";
 import { FloatingWhatsApp } from "./components/FloatingWhatsApp";
+import { ImportantNotePage } from "./components/ImportantNotePage";
+
+const IMPORTANT_NOTE_PATHS = ["/important-note", "/disclaimer"];
+
+function normalizePath(pathname: string): string {
+  const trimmed = pathname.replace(/\/+$/, "");
+  return trimmed || "/";
+}
 
 export default function App() {
   const [selectedBookId, setSelectedBookId] = useState<string>(STORE_CONFIG.books[0].id);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [sampleBookId, setSampleBookId] = useState<string | null>(null);
-  const [policyModal, setPolicyModal] = useState<{
-    isOpen: boolean;
-    tab: "terms" | "privacy" | "refund";
-  }>({
-    isOpen: false,
-    tab: "terms",
-  });
+  const [currentPath, setCurrentPath] = useState<string>(() =>
+    normalizePath(window.location.pathname)
+  );
+
+  const isImportantNoteView = IMPORTANT_NOTE_PATHS.includes(currentPath);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPath(normalizePath(window.location.pathname));
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  useEffect(() => {
+    document.title = isImportantNoteView
+      ? `Important Note | ${STORE_CONFIG.brandName}`
+      : `${STORE_CONFIG.brandName} - Premium Stock Market eBooks`;
+  }, [isImportantNoteView]);
+
+  const navigateHome = (sectionId?: string) => {
+    const nextUrl = sectionId ? `/#${sectionId}` : "/";
+    if (normalizePath(window.location.pathname) !== "/") {
+      window.history.pushState({}, "", nextUrl);
+      setCurrentPath("/");
+    } else if (sectionId) {
+      window.history.replaceState({}, "", nextUrl);
+    }
+
+    if (!sectionId) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    setTimeout(() => {
+      const targetEl = document.getElementById(sectionId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: "smooth" });
+      }
+    }, 60);
+  };
+
+  const navigateImportantNote = () => {
+    if (normalizePath(window.location.pathname) !== "/important-note") {
+      window.history.pushState({}, "", "/important-note");
+      setCurrentPath("/important-note");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const handleOpenOrder = (bookId?: string) => {
     if (bookId) {
@@ -50,60 +99,60 @@ export default function App() {
     setIsCheckoutOpen(true);
   };
 
-  const handleOpenPolicy = (tab: "terms" | "privacy" | "refund") => {
-    setPolicyModal({ isOpen: true, tab });
-  };
-
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950">
+    <div id="top" className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950 overflow-x-clip transition-colors duration-300">
       
-      {/* 
-        MINIMAL, PREMIUM, IMAGE-FOCUSED HOMEPAGE
-        Shows ONLY:
-        1. Market Panchayat logo/name (small, at the top)
-        2. One large uncropped book cover image at a time (4s auto loop)
-        3. Price ₹199 below the image
-        4. Subtle slider dots
-        Strictly zero descriptions, zero paragraphs, zero promotional text, zero buy now buttons
-      */}
-      <MinimalHeroSlider onSelectBook={(bookId) => setSelectedBookId(bookId)} />
+      {/* Permanent Top Header */}
+      <Navbar
+        onOpenOrder={() => handleOpenOrder(selectedBookId)}
+        onComboClick={() => navigateHome("combo")}
+        onNavigateSection={navigateHome}
+      />
 
-      {/* 
-        SEPARATE BOOKS / BUY & PAYMENT SECTION
-        Keeps all three book purchase options, UPI QR code, UPI ID, and WhatsApp manual order flow
-      */}
-      <div id="books-order" className="border-t border-slate-800">
-        
-        {/* Navigation for Books & Payment catalog */}
-        <Navbar onOpenOrder={() => handleOpenOrder(selectedBookId)} />
+      {isImportantNoteView ? (
+        <ImportantNotePage onBackHome={() => navigateHome()} />
+      ) : (
+        <>
+          {/* Full-Width Hero Book Slider */}
+          <HeroSlider
+            onSelectBook={(bookId) => setSelectedBookId(bookId)}
+            onOpenOrder={(bookId) => handleOpenOrder(bookId)}
+          />
 
-        {/* Product Cards for all 3 books with View Sample & Buy Now */}
-        <BooksSection
-          onBuyBook={(bookId) => handleOpenOrder(bookId)}
-          onViewSample={handleViewSample}
-        />
+          {/* Main Homepage Sections */}
+          <main className="flex-1">
+            <BooksSection
+              onBuyBook={(bookId) => handleOpenOrder(bookId)}
+              onViewSample={handleViewSample}
+            />
 
-        {/* 3-in-1 Combo Offer Section */}
-        <ComboOfferSection onBuyCombo={handleOpenCombo} />
+            <ComboOfferSection onBuyCombo={handleOpenCombo} />
 
-        {/* Dedicated Scan & Pay Payment Section with PhonePe QR & UPI ID */}
-        <PaymentSection
-          selectedBookId={selectedBookId}
-          onSelectBook={(id) => setSelectedBookId(id)}
-        />
+            <PaymentSection
+              selectedBookId={selectedBookId}
+              onSelectBook={(id) => setSelectedBookId(id)}
+            />
 
-        {/* Additional information sections */}
-        <WhyChooseUs />
-        <AboutSection />
-        <ReviewsSection />
-        <FaqSection />
-        <ContactSection />
+            <WhyChooseUs />
 
-        {/* Professional Footer */}
-        <Footer onOpenPolicy={handleOpenPolicy} />
-      </div>
+            <AboutSection />
 
-      {/* Modals & Overlays */}
+            <ReviewsSection />
+
+            <FaqSection />
+
+            <ContactSection />
+          </main>
+        </>
+      )}
+
+      {/* Minimal Premium Footer */}
+      <Footer
+        onOpenImportantNote={navigateImportantNote}
+        onNavigateSection={navigateHome}
+      />
+
+      {/* Modals & Floating Support */}
       <WhatsAppCheckoutModal
         isOpen={isCheckoutOpen}
         onClose={() => setIsCheckoutOpen(false)}
@@ -115,12 +164,6 @@ export default function App() {
         bookId={sampleBookId}
         onClose={() => setSampleBookId(null)}
         onBuyBook={handleBuyFromSample}
-      />
-
-      <PolicyModal
-        isOpen={policyModal.isOpen}
-        initialTab={policyModal.tab}
-        onClose={() => setPolicyModal({ isOpen: false, tab: "terms" })}
       />
 
       <FloatingWhatsApp />

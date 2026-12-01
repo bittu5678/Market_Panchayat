@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { X, ShieldCheck, FileText, AlertTriangle } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { X, ShieldCheck, AlertTriangle } from "lucide-react";
 import { STORE_CONFIG } from "../config/storeConfig";
 
 interface PolicyModalProps {
@@ -15,37 +15,44 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<"terms" | "privacy" | "refund">(initialTab);
 
+  useEffect(() => {
+    if (isOpen) {
+      setActiveTab(initialTab);
+    }
+  }, [isOpen, initialTab]);
+
   if (!isOpen) return null;
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto"
     >
-      <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden my-8">
+      <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden my-4 sm:my-8">
         
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/60">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-amber-400" />
-            <h3 className="text-base sm:text-lg font-bold text-white">
+        <div className="flex items-center justify-between gap-2 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-800 bg-slate-950/60">
+          <div className="flex items-center gap-2 min-w-0">
+            <ShieldCheck className="w-5 h-5 text-amber-400 shrink-0" />
+            <h3 className="text-sm sm:text-lg font-bold text-white truncate">
               Legal, Terms & Delivery Policy
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            aria-label="Close policy modal"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Tab switcher */}
-        <div className="flex border-b border-slate-800 bg-slate-950/30 px-6 pt-2">
+        <div className="flex items-center gap-1 overflow-x-auto border-b border-slate-800 bg-slate-950/30 px-4 sm:px-6 pt-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <button
             onClick={() => setActiveTab("terms")}
-            className={`pb-3 px-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
+            className={`min-h-[42px] pb-3 px-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === "terms"
                 ? "border-amber-400 text-amber-400"
                 : "border-transparent text-slate-400 hover:text-slate-200"
@@ -55,7 +62,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({
           </button>
           <button
             onClick={() => setActiveTab("refund")}
-            className={`pb-3 px-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
+            className={`min-h-[42px] pb-3 px-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === "refund"
                 ? "border-amber-400 text-amber-400"
                 : "border-transparent text-slate-400 hover:text-slate-200"
@@ -65,7 +72,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({
           </button>
           <button
             onClick={() => setActiveTab("privacy")}
-            className={`pb-3 px-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
+            className={`min-h-[42px] pb-3 px-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === "privacy"
                 ? "border-amber-400 text-amber-400"
                 : "border-transparent text-slate-400 hover:text-slate-200"
@@ -76,7 +83,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({
         </div>
 
         {/* Content Area */}
-        <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto text-sm text-slate-300 leading-relaxed">
+        <div className="p-4 sm:p-6 space-y-4 max-h-[68vh] overflow-y-auto text-sm text-slate-300 leading-relaxed">
           
           {activeTab === "terms" && (
             <div className="space-y-4">
@@ -128,10 +135,10 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-4 border-t border-slate-800 bg-slate-950/60 flex justify-end">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-t border-slate-800 bg-slate-950/60 flex justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2 text-xs font-semibold text-slate-950 bg-amber-400 hover:bg-amber-300 rounded-lg transition-colors cursor-pointer"
+            className="min-h-[42px] px-5 py-2 text-xs sm:text-sm font-semibold text-slate-950 bg-amber-400 hover:bg-amber-300 rounded-lg transition-colors cursor-pointer"
           >
             समझ गया (Understood)
           </button>
